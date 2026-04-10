@@ -1,4 +1,9 @@
 def call() {
-    dependencyCheck additionalArguments: '--scan ./', odcInstallation: 'DC'
+    dependencyCheck additionalArguments: '''
+        --scan ./
+        --format XML
+        --out ./
+        --prettyPrint
+    ''', odcInstallation: 'DC'
     dependencyCheckPublisher pattern: '**/dependency-check-report.xml'
 }
